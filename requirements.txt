@@ -1,0 +1,9 @@
+streamlit
+onnxruntime
+opencv-python-headless
+numpy
+pandas==2.3.3
+fastapi
+uvicorn
+python-multipart
+requests

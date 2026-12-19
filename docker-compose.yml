@@ -1,0 +1,49 @@
+services:
+  api:
+    build: .
+    image: kolector-inspection:latest
+    container_name: kolector-api
+    command: ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      - INSPECTOR_DB_PATH=/app/data/inspections.db
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    image: kolector-inspection:latest
+    container_name: kolector-ui
+    command:
+      [
+        "streamlit",
+        "run",
+        "app.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+        "--server.headless=true",
+      ]
+    ports:
+      - "8501:8501"
+    environment:
+      - INSPECTOR_API_URL=http://api:8000
+    volumes:
+      - ./samples:/app/samples:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

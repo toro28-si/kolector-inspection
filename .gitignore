@@ -1,0 +1,21 @@
+# Entorno virtual y caché de Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Bases de datos y volúmenes locales
+inspections.db
+inspections.db-journal
+data/
+
+# Variables de entorno y archivos de sistema/editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Respaldos temporales o datasets completos
+*.zip
+kolektor_yolo/
+kolektor_yolo_clahe/
